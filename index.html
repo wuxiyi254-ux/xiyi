@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>虚拟语音按键播放系统 | 内置语音版</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-container">
+    <div class="navbar">
+        <div class="logo-area">
+            <div class="logo-icon"><i class="fas fa-head-side-vr"></i></div>
+            <div class="logo-text">虚拟语音按键</div>
+        </div>
+        <div class="nav-actions">
+            <button id="globalPauseBtn" class="btn btn-outline"><i class="fas fa-stop-circle"></i> 全部暂停</button>
+            <button id="recentPlayBtn" class="btn btn-outline"><i class="fas fa-history"></i> 最近播放</button>
+            <button id="importConfigBtn" class="btn btn-secondary"><i class="fas fa-upload"></i> 导入</button>
+            <button id="exportConfigBtn" class="btn btn-secondary"><i class="fas fa-download"></i> 导出</button>
+        </div>
+    </div>
+
+    <div id="homePage" class="page">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <h2 style="font-weight: 600; font-size: 1.6rem;">🎭 人物角色库</h2>
+            <button id="createPersonBtn" class="btn btn-primary"><i class="fas fa-plus-circle"></i> 新建人物</button>
+        </div>
+        <div id="personGrid" class="person-grid"></div>
+    </div>
+
+    <div id="detailPage" class="page hidden-page">
+        <div class="detail-header">
+            <button id="backToHomeBtn" class="back-btn"><i class="fas fa-arrow-left"></i> 返回</button>
+            <div class="detail-title" id="detailPersonName">加载中...</div>
+            <button id="batchUploadBtn" class="btn btn-primary"><i class="fas fa-cloud-upload-alt"></i> 批量上传语音</button>
+        </div>
+        <div id="voiceButtonsContainer"></div>
+    </div>
+    <footer>✨ 数据存储在浏览器中，关闭页面不丢失。可将默认音频替换为您自己的文件（见 constants.js）</footer>
+</div>
+
+<!-- 新建人物弹窗 -->
+<div id="modalPerson" class="modal">
+    <div class="modal-card">
+        <div class="modal-header">✨ 新建人物角色</div>
+        <input type="text" id="personNameInput" class="modal-input" placeholder="人物名称" autocomplete="off">
+        <div class="modal-buttons">
+            <button id="cancelPersonBtn" class="btn btn-outline">取消</button>
+            <button id="confirmPersonBtn" class="btn btn-primary">创建</button>
+        </div>
+    </div>
+</div>
+
+<!-- 批量上传弹窗 -->
+<div id="modalUpload" class="modal">
+    <div class="modal-card" style="max-width: 520px;">
+        <div class="modal-header"><i class="fas fa-music"></i> 替换语音文件</div>
+        <p style="margin-bottom: 16px; color: #4b5565;">点击「上传」为对应分类更换本地 mp3/mp4 音频（将转为Base64存储）</p>
+        <div id="uploadVoiceList" class="upload-list"></div>
+        <div class="modal-buttons" style="margin-top: 20px;">
+            <button id="closeUploadModal" class="btn btn-outline">关闭</button>
+        </div>
+    </div>
+</div>
+
+<!-- 最近播放历史弹窗 -->
+<div id="modalHistory" class="modal">
+    <div class="modal-card">
+        <div class="modal-header"><i class="fas fa-clock"></i> 最近播放记录</div>
+        <div id="historyList" style="max-height: 280px; overflow-y: auto;"></div>
+        <div class="modal-buttons"><button id="closeHistoryBtn" class="btn btn-primary">确定</button></div>
+    </div>
+</div>
+
+<script src="constants.js"></script>
+<script src="utils.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
